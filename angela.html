@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Angela.exe</title>
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #ff1a1a;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+}
+
+button {
+    background: #ff1a1a;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: #ff1a1a;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="text"></h2>
+    <div id="finalButton" class="hidden">
+        <button onclick="finalMessage()">Tocar aquí si también lo sientes ❤️</button>
+    </div>
+</div>
+
+<script>
+const lines = [
+"Inicializando sentimientos...",
+"Cargando conexión...",
+"Usuario detectado: Ángela ❤️",
+"",
+"Llevamos poco más de un mes...",
+"pero contigo el tiempo no se mide en días.",
+"Se mide en miradas...",
+"en risas...",
+"y en esa intensidad que nadie más entiende.",
+"",
+"Lo primero que noté de ti...",
+"fue tu mirada.",
+"Tus ojos...",
+"esa forma intensa de ver,",
+"como si atravesaras todo.",
+"",
+"Eres fría cuando quieres...",
+"pero cuando decides sentir...",
+"incendias todo.",
+"",
+"Si esto apenas empieza...",
+"imagina lo que podemos llegar a ser."
+];
+
+let index = 0;
+let charIndex = 0;
+const textElement = document.getElementById("text");
+
+function typeEffect() {
+    if (index < lines.length) {
+        if (charIndex < lines[index].length) {
+            textElement.innerHTML += lines[index].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeEffect, 40);
+        } else {
+            setTimeout(() => {
+                textElement.innerHTML = "";
+                charIndex = 0;
+                index++;
+                typeEffect();
+            }, 1500);
+        }
+    } else {
+        document.getElementById("finalButton").classList.remove("hidden");
+    }
+}
+
+function finalMessage() {
+    textElement.innerHTML = "Entonces sigamos escribiendo esta historia... ❤️ — Hermy";
+    document.getElementById("finalButton").classList.add("hidden");
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
